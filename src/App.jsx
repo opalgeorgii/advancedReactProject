@@ -14,7 +14,7 @@ function App() {
         <main>
           <Header />
           <LandingSection />
-          <ProjectsSection />App.test.js
+          <ProjectsSection />
           <ContactMeSection />
           <Footer />
           <Alert />

@@ -57,19 +57,20 @@ const Header = () => {
       backgroundColor="#18181b"
     >
       <Box color="white" maxWidth="1280px" margin="0 auto">
-        <HStack
-          px={16}
-          py={4}
-          justifyContent="space-between"
-          alignItems="center"
-        >
+        <HStack px={16} py={4} justifyContent="space-between" alignItems="center">
           <nav>
-            {/* Add social media links based on the `socials` data */}
+            <HStack>
+              {socials.map((x) => {
+                return (
+                  <a href={x.url}>
+                    <FontAwesomeIcon icon={x.icon} size="2x"/>
+                  </a>
+                );
+              })}
+            </HStack>
           </nav>
           <nav>
-            <HStack spacing={8}>
-              {/* Add links to Projects and Contact me section */}
-            </HStack>
+            <HStack spacing={8}>{/* Add links to Projects and Contact me section */}</HStack>
           </nav>
         </HStack>
       </Box>
