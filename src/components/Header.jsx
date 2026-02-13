@@ -33,6 +33,9 @@ const socials = [
 ];
 
 const Header = () => {
+  const headerRef = useRef(null);
+  const prevScrollPos = useRef(window.scrollY);
+
   const handleClick = (anchor) => (e) => {
     e.preventDefault();
     const id = `${anchor}-section`;
@@ -45,13 +48,36 @@ const Header = () => {
     }
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollPos = window.scrollY;
+
+      if (headerRef.current) {
+        if (currentScrollPos > prevScrollPos.current) {
+          // Scrolling down → hide header
+          headerRef.current.style.transform = "translateY(-200px)";
+        } else {
+          // Scrolling up → show header
+          headerRef.current.style.transform = "translateY(0)";
+        }
+      }
+
+      prevScrollPos.current = currentScrollPos;
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <Box
+      ref={headerRef}
       position="fixed"
       top={0}
       left={0}
       right={0}
-      translateY={0}
+      transform="translateY(0)"
       transitionProperty="transform"
       transitionDuration=".3s"
       transitionTimingFunction="ease-in-out"
@@ -64,7 +90,7 @@ const Header = () => {
             <HStack>
               {socials.map((x) => {
                 return (
-                  <a href={x.url}>
+                  <a key={x.url} href={x.url}>
                     <FontAwesomeIcon icon={x.icon} size="2x" />
                   </a>
                 );
