@@ -29,10 +29,23 @@ const LandingSection = () => {
     validationSchema: Yup.object({
       firstName: Yup.string().max(15, "Must be 15 characters or less").required("Required"),
       email: Yup.string().email("Invalid email address").required("Required"),
-      type: Yup.string().required("Required"),
       comment: Yup.string().min(50, "Must be 50 characters or more").required("Required"),
     }),
   });
+
+  // Listen to changes in the response from useSubmit
+  useEffect(() => {
+    if (!response) return;
+
+    if (response.type === "success") {
+      // Show alert using the message from the hook
+      onOpen(response.type, response.message);
+      // Reset the form after successful submit
+      formik.resetForm();
+    } else if (response.type === "error") {
+      onOpen(response.type, response.message);
+    }
+  }, [response]);
 
   return (
     <FullScreenSection isDarkBackground backgroundColor="#512DA8" py={16} spacing={8}>
@@ -53,14 +66,19 @@ const LandingSection = () => {
                 <Input id="email" name="email" type="email" {...formik.getFieldProps("email")} />
                 <FormErrorMessage>{formik.errors.email}</FormErrorMessage>
               </FormControl>
-              <FormControl isInvalid={formik.touched.type && formik.errors.type}>
+              <FormControl>
                 <FormLabel htmlFor="type">Type of enquiry</FormLabel>
-                <Select id="type" name="type" {...formik.getFieldProps("type")}>
+                <Select
+                  id="type"
+                  name="type"
+                  {...formik.getFieldProps("type")}
+                  color="#000"
+                  bg="#fff"
+                >
                   <option value="hireMe">Freelance project proposal</option>
                   <option value="openSource">Open source consultancy session</option>
                   <option value="other">Other</option>
                 </Select>
-                <FormErrorMessage>{formik.errors.type}</FormErrorMessage>
               </FormControl>
               <FormControl isInvalid={formik.touched.comment && formik.errors.comment}>
                 <FormLabel htmlFor="comment">Your message</FormLabel>
@@ -72,7 +90,7 @@ const LandingSection = () => {
                 />
                 <FormErrorMessage>{formik.errors.comment}</FormErrorMessage>
               </FormControl>
-              <Button type="submit" colorScheme="purple" width="full">
+              <Button type="submit" colorScheme="purple" width="full" isLoading={isLoading}>
                 Submit
               </Button>
             </VStack>
