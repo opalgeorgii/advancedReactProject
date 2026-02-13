@@ -33,7 +33,8 @@ const socials = [
 ];
 
 const Header = () => {
-  const handleClick = (anchor) => () => {
+  const handleClick = (anchor) => (e) => {
+    e.preventDefault();
     const id = `${anchor}-section`;
     const element = document.getElementById(id);
     if (element) {
@@ -63,14 +64,21 @@ const Header = () => {
               {socials.map((x) => {
                 return (
                   <a href={x.url}>
-                    <FontAwesomeIcon icon={x.icon} size="2x"/>
+                    <FontAwesomeIcon icon={x.icon} size="2x" />
                   </a>
                 );
               })}
             </HStack>
           </nav>
           <nav>
-            <HStack spacing={8}>{/* Add links to Projects and Contact me section */}</HStack>
+            <HStack spacing={8}>
+              <a href="#projects-section" onClick={handleClick("projects")}>
+                Projects
+              </a>
+              <a href="#contactme-section" onClick={handleClick("contactme")}>
+                Contact Me
+              </a>
+            </HStack>
           </nav>
         </HStack>
       </Box>
